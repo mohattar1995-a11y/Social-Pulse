@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+
+{% block title %}إعدادات النظام - محلل أخبار العملات الرقمية{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-gear"></i> حالة إعدادات النظام
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for service, status in config_status.items() %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-{{ 'success' if status else 'danger' }}">
+                            <div class="card-body text-center">
+                                <i class="bi bi-{{ 'check-circle-fill' if status else 'x-circle-fill' }} fs-1 text-{{ 'success' if status else 'danger' }}"></i>
+                                <h6 class="card-title mt-2">{{ service }}</h6>
+                                <span class="badge bg-{{ 'success' if status else 'danger' }}">
+                                    {{ 'متصل' if status else 'غير متصل' }}
+                                </span>
+                                {% if service == 'reddit_api' and status %}
+                                <div class="mt-2">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="testRedditAPI()">
+                                        <i class="bi bi-play-circle"></i> اختبار
+                                    </button>
+                                </div>
+                                {% endif %}
+                                {% if service == 'nitter_scraper' and status %}
+                                <div class="mt-2">
+                                    <button class="btn btn-sm btn-outline-success" onclick="testNitterScraper()">
+                                        <i class="bi bi-play-circle"></i> اختبار
+                                    </button>
+                                </div>
+                                {% endif %}
+                                {% if service == 'discord_webhook' and status %}
+                                <div class="mt-2">
+                                    <button class="btn btn-sm btn-outline-warning" onclick="testDiscordWebhook()">
+                                        <i class="bi bi-play-circle"></i> اختبار
+                                    </button>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                {% if missing_config %}
+                <div class="alert alert-warning mt-4">
+                    <h6 class="alert-heading">
+                        <i class="bi bi-exclamation-triangle"></i> إعدادات مطلوبة
+                    </h6>
+                    <p>النظام يحتاج إلى الإعدادات التالية للعمل بشكل كامل:</p>
+                    <ul class="mb-0">
+                        {% for item in missing_config %}
+                        <li><strong>{{ item }}</strong></li>
+                        {% endfor %}
+                    </ul>
+                    <hr>
+                    <p class="mb-0">يرجى إضافة هذه الإعدادات في متغيرات البيئة (Environment Variables) في Replit.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="bi bi-info-circle"></i> متطلبات API
+                </h6>
+            </div>
+            <div class="card-body">
+                <h6>Google Gemini API</h6>
+                <p class="small text-muted">
+                    مطلوب للتحليل الذكي للنصوص وتوليد التوصيات
+                    <br><strong>المتغير:</strong> GEMINI_API_KEY
+                </p>
+                
+                <h6>Reddit API</h6>
+                <p class="small text-muted">
+                    لجمع الأخبار من Reddit
+                    <br><strong>المتغيرات:</strong> REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET
+                </p>
+                
+                <h6>Nitter Scraper</h6>
+                <p class="small text-muted">
+                    لجمع التغريدات من Twitter بدون API (مجاني)
+                    <br><strong>الحالة:</strong> متاح دائماً
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="bi bi-bell"></i> إعدادات الإشعارات
+                </h6>
+            </div>
+            <div class="card-body">
+                <h6>Discord Webhook</h6>
+                <p class="small text-muted">
+                    لإرسال التوصيات إلى قناة Discord
+                    <br><strong>المتغير:</strong> DISCORD_WEBHOOK_URL
+                </p>
+                
+                <h6>Telegram Bot</h6>
+                <p class="small text-muted">
+                    لإرسال التوصيات عبر Telegram
+                    <br><strong>المتغيرات:</strong> TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Test Results Modal -->
+<div class="modal fade" id="testResultModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">نتيجة اختبار Reddit API</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="testResultContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function testRedditAPI() {
+    const button = document.querySelector('button[onclick="testRedditAPI()"]');
+    const originalText = button.innerHTML;
+    
+    // Show loading
+    button.innerHTML = '<i class="bi bi-hourglass-split"></i> جاري الاختبار...';
+    button.disabled = true;
+    
+    fetch('/api/test_reddit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Reset button
+        button.innerHTML = originalText;
+        button.disabled = false;
+        
+        // Show results in modal
+        let content = '';
+        
+        if (data.status === 'success') {
+            content = `
+                <div class="alert alert-success">
+                    <h6><i class="bi bi-check-circle"></i> نجح الاختبار</h6>
+                    <p>${data.message}</p>
+                    <p><strong>عدد الأخبار المجمعة:</strong> ${data.count}</p>
+                </div>
+            `;
+            
+            if (data.sample_news && data.sample_news.length > 0) {
+                content += '<h6>عينة من الأخبار المجمعة:</h6><ul class="list-group">';
+                data.sample_news.forEach(news => {
+                    content += `
+                        <li class="list-group-item">
+                            <strong>${news.title}</strong><br>
+                            <small class="text-muted">
+                                💰 ${news.crypto} | 📍 r/${news.subreddit}
+                            </small>
+                        </li>
+                    `;
+                });
+                content += '</ul>';
+            }
+        } else {
+            content = `
+                <div class="alert alert-danger">
+                    <h6><i class="bi bi-x-circle"></i> فشل الاختبار</h6>
+                    <p>${data.message}</p>
+                </div>
+            `;
+        }
+        
+        document.getElementById('testResultContent').innerHTML = content;
+        new bootstrap.Modal(document.getElementById('testResultModal')).show();
+    })
+    .catch(error => {
+        // Reset button
+        button.innerHTML = originalText;
+        button.disabled = false;
+        
+        console.error('Error:', error);
+        document.getElementById('testResultContent').innerHTML = `
+            <div class="alert alert-danger">
+                <h6><i class="bi bi-exclamation-triangle"></i> خطأ في الشبكة</h6>
+                <p>حدث خطأ أثناء الاتصال بالخادم</p>
+            </div>
+        `;
+        new bootstrap.Modal(document.getElementById('testResultModal')).show();
+    });
+}
+
+function testNitterScraper() {
+    const button = document.querySelector('button[onclick="testNitterScraper()"]');
+    const originalText = button.innerHTML;
+    
+    // Show loading
+    button.innerHTML = '<i class="bi bi-hourglass-split"></i> جاري الاختبار...';
+    button.disabled = true;
+    
+    fetch('/api/test_nitter', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Reset button
+        button.innerHTML = originalText;
+        button.disabled = false;
+        
+        // Show results in modal
+        let content = '';
+        
+        if (data.status === 'success') {
+            content = `
+                <div class="alert alert-success">
+                    <h6><i class="bi bi-check-circle"></i> نجح الاختبار</h6>
+                    <p>${data.message}</p>
+                    <p><strong>عدد التغريدات المجمعة:</strong> ${data.count}</p>
+                </div>
+            `;
+            
+            // Show Nitter instances status
+            if (data.instances_status) {
+                content += '<h6>حالة خوادم Nitter:</h6><ul class="list-group mb-3">';
+                Object.entries(data.instances_status).forEach(([instance, status]) => {
+                    const statusClass = status === 'متاح' ? 'success' : 'danger';
+                    content += `
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>${instance}</span>
+                            <span class="badge bg-${statusClass}">${status}</span>
+                        </li>
+                    `;
+                });
+                content += '</ul>';
+            }
+            
+            if (data.sample_tweets && data.sample_tweets.length > 0) {
+                content += '<h6>عينة من التغريدات المجمعة:</h6><ul class="list-group">';
+                data.sample_tweets.forEach(tweet => {
+                    content += `
+                        <li class="list-group-item">
+                            <strong>${tweet.title}</strong><br>
+                            <small class="text-muted">
+                                💰 ${tweet.crypto} | 👤 @${tweet.username}
+                            </small>
+                        </li>
+                    `;
+                });
+                content += '</ul>';
+            }
+        } else {
+            content = `
+                <div class="alert alert-danger">
+                    <h6><i class="bi bi-x-circle"></i> فشل الاختبار</h6>
+                    <p>${data.message}</p>
+                </div>
+            `;
+        }
+        
+        document.getElementById('testResultContent').innerHTML = content;
+        document.querySelector('.modal-title').textContent = 'نتيجة اختبار Nitter Scraper';
+        new bootstrap.Modal(document.getElementById('testResultModal')).show();
+    })
+    .catch(error => {
+        // Reset button
+        button.innerHTML = originalText;
+        button.disabled = false;
+        
+        console.error('Error:', error);
+        document.getElementById('testResultContent').innerHTML = `
+            <div class="alert alert-danger">
+                <h6><i class="bi bi-exclamation-triangle"></i> خطأ في الشبكة</h6>
+                <p>حدث خطأ أثناء الاتصال بالخادم</p>
+            </div>
+        `;
+        document.querySelector('.modal-title').textContent = 'نتيجة اختبار Nitter Scraper';
+        new bootstrap.Modal(document.getElementById('testResultModal')).show();
+    });
+}
+
+function testDiscordWebhook() {
+    const button = document.querySelector('button[onclick="testDiscordWebhook()"]');
+    const originalText = button.innerHTML;
+    
+    // Show loading
+    button.innerHTML = '<i class="bi bi-hourglass-split"></i> جاري الإرسال...';
+    button.disabled = true;
+    
+    fetch('/api/test_discord', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Reset button
+        button.innerHTML = originalText;
+        button.disabled = false;
+        
+        // Show results in modal
+        let content = '';
+        
+        if (data.status === 'success') {
+            content = `
+                <div class="alert alert-success">
+                    <h6><i class="bi bi-check-circle"></i> نجح الاختبار</h6>
+                    <p>${data.message}</p>
+                    <p><strong>تحقق من قناة Discord الخاصة بك لمشاهدة رسالة الاختبار!</strong></p>
+                </div>
+            `;
+        } else {
+            content = `
+                <div class="alert alert-danger">
+                    <h6><i class="bi bi-x-circle"></i> فشل الاختبار</h6>
+                    <p>${data.message}</p>
+                    <div class="mt-3">
+                        <strong>طرق حل المشكلة:</strong>
+                        <ul class="mt-2">
+                            <li>تأكد من صحة Discord webhook URL</li>
+                            <li>تأكد من أن الـ webhook نشط ولم يتم حذفه</li>
+                            <li>تأكد من الصلاحيات الصحيحة للقناة</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+        
+        document.getElementById('testResultContent').innerHTML = content;
+        document.querySelector('.modal-title').textContent = 'نتيجة اختبار Discord Webhook';
+        new bootstrap.Modal(document.getElementById('testResultModal')).show();
+    })
+    .catch(error => {
+        // Reset button
+        button.innerHTML = originalText;
+        button.disabled = false;
+        
+        console.error('Error:', error);
+        document.getElementById('testResultContent').innerHTML = `
+            <div class="alert alert-danger">
+                <h6><i class="bi bi-exclamation-triangle"></i> خطأ في الشبكة</h6>
+                <p>حدث خطأ أثناء الاتصال بالخادم</p>
+            </div>
+        `;
+        document.querySelector('.modal-title').textContent = 'نتيجة اختبار Discord Webhook';
+        new bootstrap.Modal(document.getElementById('testResultModal')).show();
+    });
+}
+</script>
+{% endblock %}

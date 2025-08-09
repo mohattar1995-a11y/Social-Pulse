@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة المراقبة - محلل أخبار العملات الرقمية{% endblock %}
+
+{% block content %}
+<!-- System Status Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-{{ 'success' if analyzer_running else 'danger' }}">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">حالة النظام</h5>
+                        <p class="card-text">{{ 'يعمل' if analyzer_running else 'متوقف' }}</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-{{ 'play-circle' if analyzer_running else 'stop-circle' }} fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">إجمالي التحليلات</h5>
+                        <p class="card-text">{{ stats.get('total_analyzed', 0) }}</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-graph-up fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">الأخبار المعالجة</h5>
+                        <p class="card-text">{{ stats.get('total_processed', 0) }}</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-newspaper fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-white bg-secondary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">العملات المراقبة</h5>
+                        <p class="card-text">{{ crypto_list|length }}</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-currency-bitcoin fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Configuration Status -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-gear"></i> حالة الإعدادات
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for service, status in config_status.items() %}
+                    <div class="col-md-2 mb-2">
+                        <span class="badge bg-{{ 'success' if status else 'danger' }} w-100">
+                            {{ service }}: {{ 'متصل' if status else 'غير متصل' }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                {% if missing_config %}
+                <div class="alert alert-warning mt-3">
+                    <strong>إعدادات مفقودة:</strong>
+                    <ul class="mb-0">
+                        {% for item in missing_config %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recommendation Distribution Chart -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-pie-chart"></i> توزيع التوصيات
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="recommendationChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-list-ul"></i> العملات المراقبة
+                </h5>
+            </div>
+            <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+                {% if crypto_list %}
+                    <div class="row">
+                        {% for crypto in crypto_list %}
+                        <div class="col-md-6 mb-2">
+                            <span class="badge bg-primary">{{ crypto }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">لا توجد عملات رقمية في القائمة</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Analyses -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-clock-history"></i> التحليلات الأخيرة
+                </h5>
+                <button class="btn btn-outline-primary btn-sm" onclick="refreshAnalyses()">
+                    <i class="bi bi-arrow-clockwise"></i> تحديث
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped" id="analysesTable">
+                        <thead>
+                            <tr>
+                                <th>العملة</th>
+                                <th>التوصية</th>
+                                <th>الثقة</th>
+                                <th>المشاعر</th>
+                                <th>التفسير</th>
+                                <th>وقت التحليل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for analysis in recent_analyses %}
+                            <tr>
+                                <td><span class="badge bg-primary">{{ analysis[0] }}</span></td>
+                                <td>
+                                    {% set rec_class = 'success' if 'Buy' in analysis[1] else 'danger' if 'Sell' in analysis[1] else 'secondary' %}
+                                    <span class="badge bg-{{ rec_class }}">{{ analysis[1] }}</span>
+                                </td>
+                                <td>{{ "%.1f"|format(analysis[2] * 100) }}%</td>
+                                <td>
+                                    {% set sent_class = 'success' if analysis[3] == 'positive' else 'danger' if analysis[3] == 'negative' else 'secondary' %}
+                                    <span class="badge bg-{{ sent_class }}">{{ analysis[3] }}</span>
+                                </td>
+                                <td>
+                                    <span class="text-truncate" style="max-width: 200px;" title="{{ analysis[4] }}">
+                                        {{ analysis[4][:50] }}...
+                                    </span>
+                                </td>
+                                <td>{{ analysis[5] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if not recent_analyses %}
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-inbox fs-1"></i>
+                    <p>لا توجد تحليلات متاحة حتى الآن</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Control Buttons -->
+{% if not analyzer_running %}
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <button class="btn btn-success btn-lg" onclick="startAnalyzer()">
+            <i class="bi bi-play-circle"></i> بدء تشغيل المحلل
+        </button>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Recommendation chart
+const ctx = document.getElementById('recommendationChart').getContext('2d');
+const recommendationData = {{ stats.get('recommendations', {}) | tojson | safe }};
+
+const chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: Object.keys(recommendationData),
+        datasets: [{
+            data: Object.values(recommendationData),
+            backgroundColor: [
+                '#28a745', // Strong Buy
+                '#40c057', // Buy  
+                '#ffc107', // Hold
+                '#fd7e14', // Sell
+                '#dc3545'  // Strong Sell
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Auto-refresh functions
+function refreshAnalyses() {
+    fetch('/api/recent_analyses')
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.querySelector('#analysesTable tbody');
+            tbody.innerHTML = '';
+            
+            data.forEach(analysis => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="badge bg-primary">${analysis.crypto}</span></td>
+                    <td><span class="badge bg-${getBadgeClass(analysis.recommendation)}">${analysis.recommendation}</span></td>
+                    <td>${(analysis.confidence * 100).toFixed(1)}%</td>
+                    <td><span class="badge bg-${getSentimentClass(analysis.sentiment)}">${analysis.sentiment}</span></td>
+                    <td><span class="text-truncate" style="max-width: 200px;" title="${analysis.reasoning}">${analysis.reasoning.substring(0, 50)}...</span></td>
+                    <td>${analysis.analyzed_at}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => console.error('Error refreshing analyses:', error));
+}
+
+function getBadgeClass(recommendation) {
+    if (recommendation.includes('Buy')) return 'success';
+    if (recommendation.includes('Sell')) return 'danger';
+    return 'secondary';
+}
+
+function getSentimentClass(sentiment) {
+    if (sentiment === 'positive') return 'success';
+    if (sentiment === 'negative') return 'danger';
+    return 'secondary';
+}
+
+function startAnalyzer() {
+    fetch('/api/start_analyzer', { method: 'POST' })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                alert('خطأ: ' + data.error);
+            } else {
+                alert(data.message);
+                location.reload();
+            }
+        })
+        .catch(error => {
+            console.error('Error starting analyzer:', error);
+            alert('خطأ في بدء تشغيل المحلل');
+        });
+}
+
+// Auto-refresh every 30 seconds
+setInterval(() => {
+    refreshAnalyses();
+    updateSystemStatus();
+}, 30000);
+</script>
+{% endblock %}

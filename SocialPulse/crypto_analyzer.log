@@ -1,0 +1,349 @@
+2025-08-09 12:09:52,607 - INFO - Database initialized successfully
+2025-08-09 12:09:52,608 - INFO - Reddit API client initialized
+2025-08-09 12:09:52,648 - INFO - Gemini AI client initialized
+2025-08-09 12:09:52,648 - INFO - 🚀 Auto Crypto Analyzer initialized successfully
+2025-08-09 12:09:52,648 - INFO - 🚀 بدء تشغيل محلل العملات الرقمية الآلي
+2025-08-09 12:09:52,648 - INFO - ⚡ تشغيل الدورة الأولى...
+2025-08-09 12:09:52,649 - INFO - 🔄 بدء دورة التحليل الآلي
+2025-08-09 12:09:52,649 - INFO - 📋 مراقبة 14 عملة: BTC, ETH, LINK, ADA, XRP, BNB, HBAR, ALGO, TRX, SOL, INJ, LTC, ICP, XLM
+2025-08-09 12:09:52,649 - WARNING - It appears that you are using PRAW in an asynchronous environment.
+It is strongly recommended to use Async PRAW: https://asyncpraw.readthedocs.io.
+See https://praw.readthedocs.io/en/latest/getting_started/multiple_instances.html#discord-bots-and-asynchronous-environments for more info.
+
+2025-08-09 12:09:54,267 - WARNING - It appears that you are using PRAW in an asynchronous environment.
+It is strongly recommended to use Async PRAW: https://asyncpraw.readthedocs.io.
+See https://praw.readthedocs.io/en/latest/getting_started/multiple_instances.html#discord-bots-and-asynchronous-environments for more info.
+
+2025-08-09 12:09:55,532 - WARNING - It appears that you are using PRAW in an asynchronous environment.
+It is strongly recommended to use Async PRAW: https://asyncpraw.readthedocs.io.
+See https://praw.readthedocs.io/en/latest/getting_started/multiple_instances.html#discord-bots-and-asynchronous-environments for more info.
+
+2025-08-09 12:09:56,817 - INFO - Collected 19 Reddit posts
+2025-08-09 12:09:56,817 - INFO - 📰 تم جمع 19 خبر من Reddit
+2025-08-09 12:09:56,818 - INFO - Collecting institutional crypto news for 14 cryptocurrencies
+2025-08-09 12:09:56,818 - INFO - Starting Twitter collection via Nitter for 14 cryptocurrencies
+2025-08-09 12:10:39,472 - INFO - Collected 0 tweets from Nitter
+2025-08-09 12:10:39,472 - INFO - Filtered to 0 institutional tweets
+2025-08-09 12:10:39,473 - INFO - 🐦 تم جمع 0 تغريدة مؤسسية
+2025-08-09 12:10:39,473 - INFO - 📊 إجمالي الأخبار المجمعة: 19
+2025-08-09 12:10:39,479 - INFO - 🆕 عدد الأخبار الجديدة للتحليل: 19
+2025-08-09 12:10:39,479 - INFO - 🔍 تحليل الخبر 1/10: ETH Smashes $4.1K: Fueling the Next Ethereum Rally...
+2025-08-09 12:10:39,479 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:10:48,266 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:10:48,268 - INFO - AFC remote call 1 is done.
+2025-08-09 12:10:48,268 - INFO - Analysis completed for ETH: Strong Buy
+2025-08-09 12:10:48,339 - INFO - 📢 ثقة عالية (95.0%) - إرسال إشعار Discord
+2025-08-09 12:10:48,519 - INFO - Discord notification sent successfully
+2025-08-09 12:10:48,534 - INFO - ✅ تم تحليل وحفظ: Strong Buy (95.0%)
+2025-08-09 12:10:51,536 - INFO - 🔍 تحليل الخبر 2/10: ETH Last Week: ETH This Week...
+2025-08-09 12:10:51,537 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:11:00,568 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:11:00,570 - INFO - AFC remote call 1 is done.
+2025-08-09 12:11:00,570 - INFO - Analysis completed for ETH: Hold
+2025-08-09 12:11:00,622 - INFO - ✅ تم تحليل وحفظ: Hold (10.0%)
+2025-08-09 12:11:03,625 - INFO - 🔍 تحليل الخبر 3/10: Euro in DeFi feels like it's completely left behin...
+2025-08-09 12:11:03,626 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:11:18,808 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:11:18,810 - INFO - AFC remote call 1 is done.
+2025-08-09 12:11:18,810 - INFO - Analysis completed for SOL: Hold
+2025-08-09 12:11:18,852 - INFO - 📢 ثقة عالية (85.0%) - إرسال إشعار Discord
+2025-08-09 12:11:19,043 - INFO - Discord notification sent successfully
+2025-08-09 12:11:19,058 - INFO - ✅ تم تحليل وحفظ: Hold (85.0%)
+2025-08-09 12:11:22,060 - INFO - 🔍 تحليل الخبر 4/10: Harvard Reports $116M Stake in BlackRock’s iShares...
+2025-08-09 12:11:22,061 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:11:34,168 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:11:34,170 - INFO - AFC remote call 1 is done.
+2025-08-09 12:11:34,172 - INFO - Analysis completed for BTC: Strong Buy
+2025-08-09 12:11:34,239 - INFO - 📢 ثقة عالية (95.0%) - إرسال إشعار Discord
+2025-08-09 12:11:34,411 - INFO - Discord notification sent successfully
+2025-08-09 12:11:34,432 - INFO - ✅ تم تحليل وحفظ: Strong Buy (95.0%)
+2025-08-09 12:11:37,435 - INFO - 🔍 تحليل الخبر 5/10: Those buttons are $4000 Ethereum Resistance...
+2025-08-09 12:11:37,436 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:11:47,870 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:11:47,872 - INFO - AFC remote call 1 is done.
+2025-08-09 12:11:47,872 - INFO - Analysis completed for ETH: Hold
+2025-08-09 12:11:47,908 - INFO - 📢 ثقة عالية (90.0%) - إرسال إشعار Discord
+2025-08-09 12:11:48,069 - INFO - Discord notification sent successfully
+2025-08-09 12:11:48,097 - INFO - ✅ تم تحليل وحفظ: Hold (90.0%)
+2025-08-09 12:11:51,100 - INFO - 🔍 تحليل الخبر 6/10: Ethereum Network has reached a record high of 1.74...
+2025-08-09 12:11:51,101 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:12:02,212 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:12:02,213 - INFO - AFC remote call 1 is done.
+2025-08-09 12:12:02,213 - INFO - Analysis completed for ETH: Strong Buy
+2025-08-09 12:12:02,261 - INFO - 📢 ثقة عالية (95.0%) - إرسال إشعار Discord
+2025-08-09 12:12:02,465 - INFO - Discord notification sent successfully
+2025-08-09 12:12:02,481 - INFO - ✅ تم تحليل وحفظ: Strong Buy (95.0%)
+2025-08-09 12:12:05,485 - INFO - 🔍 تحليل الخبر 7/10: Ethereum nears $4,000! Is a new ATH coming?...
+2025-08-09 12:12:05,485 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:12:18,439 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:12:18,443 - INFO - AFC remote call 1 is done.
+2025-08-09 12:12:18,444 - INFO - Analysis completed for ETH: Buy
+2025-08-09 12:12:18,487 - INFO - 📢 ثقة عالية (90.0%) - إرسال إشعار Discord
+2025-08-09 12:12:18,777 - INFO - Discord notification sent successfully
+2025-08-09 12:12:19,180 - INFO - ✅ تم تحليل وحفظ: Buy (90.0%)
+2025-08-09 12:12:22,184 - INFO - 🔍 تحليل الخبر 8/10: Ethereum nears $4,000! Is a new ATH coming?...
+2025-08-09 12:12:22,184 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:12:37,622 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:12:37,625 - INFO - AFC remote call 1 is done.
+2025-08-09 12:12:37,626 - INFO - Analysis completed for SOL: Buy
+2025-08-09 12:12:37,705 - INFO - 📢 ثقة عالية (90.0%) - إرسال إشعار Discord
+2025-08-09 12:12:37,857 - INFO - Discord notification sent successfully
+2025-08-09 12:12:37,876 - INFO - ✅ تم تحليل وحفظ: Buy (90.0%)
+2025-08-09 12:12:40,880 - INFO - 🔍 تحليل الخبر 9/10: SOFTWAR: This Book about Bitcoin Blew me Away...
+2025-08-09 12:12:40,880 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:13:00,854 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:13:00,855 - INFO - AFC remote call 1 is done.
+2025-08-09 12:13:00,856 - INFO - Analysis completed for ETH: Sell
+2025-08-09 12:13:00,899 - INFO - 📢 ثقة عالية (90.0%) - إرسال إشعار Discord
+2025-08-09 12:13:01,101 - INFO - Discord notification sent successfully
+2025-08-09 12:13:01,117 - INFO - ✅ تم تحليل وحفظ: Sell (90.0%)
+2025-08-09 12:13:04,120 - INFO - 🔍 تحليل الخبر 10/10: SOFTWAR: This Book about Bitcoin Blew me Away...
+2025-08-09 12:13:04,121 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:13:20,563 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:13:20,564 - INFO - AFC remote call 1 is done.
+2025-08-09 12:13:20,564 - INFO - Analysis completed for SOL: Hold
+2025-08-09 12:13:20,608 - INFO - 📢 ثقة عالية (90.0%) - إرسال إشعار Discord
+2025-08-09 12:13:20,888 - INFO - Discord notification sent successfully
+2025-08-09 12:13:20,902 - INFO - ✅ تم تحليل وحفظ: Hold (90.0%)
+2025-08-09 12:13:23,905 - INFO - ✅ اكتملت دورة التحليل في 211.3 ثانية
+2025-08-09 12:13:23,905 - INFO - 📈 النتائج: 10 تحليل، 9 إشعار مُرسل
+2025-08-09 12:13:23,905 - INFO - 🔄 النظام يعمل الآن - دورة كل 15 دقيقة
+2025-08-09 12:20:25,848 - INFO - Database initialized successfully
+2025-08-09 12:20:25,849 - INFO - Reddit API client initialized
+2025-08-09 12:20:25,883 - INFO - Gemini AI client initialized
+2025-08-09 12:20:25,883 - INFO - 🚀 Auto Crypto Analyzer initialized successfully
+2025-08-09 12:20:25,883 - INFO - 🚀 بدء تشغيل محلل العملات الرقمية الآلي
+2025-08-09 12:20:25,883 - INFO - ⚡ تشغيل الدورة الأولى...
+2025-08-09 12:20:25,884 - INFO - 🔄 بدء دورة التحليل الآلي
+2025-08-09 12:20:25,884 - INFO - 📋 مراقبة 14 عملة: BTC, ETH, LINK, ADA, XRP, BNB, HBAR, ALGO, TRX, SOL, INJ, LTC, ICP, XLM
+2025-08-09 12:20:25,884 - WARNING - It appears that you are using PRAW in an asynchronous environment.
+It is strongly recommended to use Async PRAW: https://asyncpraw.readthedocs.io.
+See https://praw.readthedocs.io/en/latest/getting_started/multiple_instances.html#discord-bots-and-asynchronous-environments for more info.
+
+2025-08-09 12:20:27,210 - WARNING - It appears that you are using PRAW in an asynchronous environment.
+It is strongly recommended to use Async PRAW: https://asyncpraw.readthedocs.io.
+See https://praw.readthedocs.io/en/latest/getting_started/multiple_instances.html#discord-bots-and-asynchronous-environments for more info.
+
+2025-08-09 12:20:28,486 - WARNING - It appears that you are using PRAW in an asynchronous environment.
+It is strongly recommended to use Async PRAW: https://asyncpraw.readthedocs.io.
+See https://praw.readthedocs.io/en/latest/getting_started/multiple_instances.html#discord-bots-and-asynchronous-environments for more info.
+
+2025-08-09 12:20:29,750 - INFO - Collected 19 Reddit posts
+2025-08-09 12:20:29,750 - INFO - 📰 تم جمع 19 خبر من Reddit
+2025-08-09 12:20:29,750 - INFO - Collecting institutional crypto news for 14 cryptocurrencies
+2025-08-09 12:20:29,750 - INFO - Starting Twitter collection via Nitter for 14 cryptocurrencies
+2025-08-09 12:20:30,831 - WARNING - Request failed for https://nitter.net: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2025-08-09 12:20:30,833 - INFO - Switched to Nitter instance: https://nitter.it
+2025-08-09 12:20:33,103 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:33,356 - INFO - Found 0 tweet containers on https://nitter.it/#btc
+2025-08-09 12:20:33,676 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:34,061 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:34,516 - INFO - Found 0 tweet containers on https://nitter.it/#btc
+2025-08-09 12:20:34,789 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:35,052 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:35,336 - INFO - Found 0 tweet containers on https://nitter.it/#btc
+2025-08-09 12:20:35,679 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:35,969 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:36,250 - INFO - Found 0 tweet containers on https://nitter.it/#btc
+2025-08-09 12:20:36,544 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:36,815 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:37,099 - INFO - Found 0 tweet containers on https://nitter.it/#btc
+2025-08-09 12:20:37,365 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:37,651 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:37,916 - INFO - Found 0 tweet containers on https://nitter.it/#btc
+2025-08-09 12:20:38,239 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:38,501 - INFO - Found 0 tweet containers on https://nitter.it/search?f=tweets&q=%23BTC
+2025-08-09 12:20:38,962 - WARNING - No tweets found for #BTC after 8 attempts
+2025-08-09 12:20:45,257 - WARNING - No tweets found for $BTC after 8 attempts
+2025-08-09 12:20:54,533 - WARNING - No tweets found for #ETH after 8 attempts
+2025-08-09 12:21:00,849 - WARNING - No tweets found for $ETH after 8 attempts
+2025-08-09 12:21:10,152 - WARNING - No tweets found for #LINK after 8 attempts
+2025-08-09 12:21:18,367 - INFO - Database initialized successfully
+2025-08-09 12:21:18,368 - INFO - Reddit API client initialized
+2025-08-09 12:21:18,407 - INFO - Gemini AI client initialized
+2025-08-09 12:21:18,407 - INFO - 🚀 Auto Crypto Analyzer initialized successfully
+2025-08-09 12:21:18,407 - INFO - 🚀 بدء تشغيل محلل العملات الرقمية الآلي
+2025-08-09 12:21:18,408 - INFO - ⚡ تشغيل الدورة الأولى...
+2025-08-09 12:21:18,408 - INFO - 🔄 بدء دورة التحليل الآلي
+2025-08-09 12:21:18,408 - INFO - 📋 مراقبة 14 عملة: BTC, ETH, LINK, ADA, XRP, BNB, HBAR, ALGO, TRX, SOL, INJ, LTC, ICP, XLM
+2025-08-09 12:21:18,409 - WARNING - It appears that you are using PRAW in an asynchronous environment.
+It is strongly recommended to use Async PRAW: https://asyncpraw.readthedocs.io.
+See https://praw.readthedocs.io/en/latest/getting_started/multiple_instances.html#discord-bots-and-asynchronous-environments for more info.
+
+2025-08-09 12:21:19,767 - WARNING - It appears that you are using PRAW in an asynchronous environment.
+It is strongly recommended to use Async PRAW: https://asyncpraw.readthedocs.io.
+See https://praw.readthedocs.io/en/latest/getting_started/multiple_instances.html#discord-bots-and-asynchronous-environments for more info.
+
+2025-08-09 12:21:21,117 - WARNING - It appears that you are using PRAW in an asynchronous environment.
+It is strongly recommended to use Async PRAW: https://asyncpraw.readthedocs.io.
+See https://praw.readthedocs.io/en/latest/getting_started/multiple_instances.html#discord-bots-and-asynchronous-environments for more info.
+
+2025-08-09 12:21:22,417 - INFO - Collected 19 Reddit posts
+2025-08-09 12:21:22,418 - INFO - 📰 تم جمع 19 خبر من Reddit
+2025-08-09 12:21:22,418 - INFO - Collecting institutional crypto news for 14 cryptocurrencies
+2025-08-09 12:21:22,418 - INFO - Starting Twitter collection via Nitter for 14 cryptocurrencies
+2025-08-09 12:21:27,729 - WARNING - No working Nitter instances found - Twitter collection skipped
+2025-08-09 12:21:27,731 - INFO - Filtered to 0 institutional tweets
+2025-08-09 12:21:27,731 - INFO - ⚠️ Nitter غير متاح، استخدام المصادر البديلة
+2025-08-09 12:21:27,731 - INFO - 🔄 جمع أخبار Twitter من المصادر البديلة...
+2025-08-09 12:21:30,345 - WARNING - Request failed for https://nitter.it: HTTPSConnectionPool(host='nitter.it', port=443): Max retries exceeded with url: /$link (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x7fddef971490>, 'Connection to nitter.it timed out. (connect timeout=15)'))
+2025-08-09 12:21:30,345 - INFO - Switched to Nitter instance: https://nitter.unixfox.eu
+2025-08-09 12:21:32,463 - WARNING - Request failed for https://nitter.unixfox.eu: HTTPSConnectionPool(host='nitter.unixfox.eu', port=443): Max retries exceeded with url: /search?f=tweets&q=%24LINK (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x7fddef96fcd0>: Failed to resolve 'nitter.unixfox.eu' ([Errno -5] No address associated with hostname)"))
+2025-08-09 12:21:32,463 - INFO - Switched to Nitter instance: https://nitter.poast.org
+2025-08-09 12:21:34,463 - WARNING - No tweets found for $LINK after 8 attempts
+2025-08-09 12:21:39,683 - WARNING - No tweets found for #ADA after 8 attempts
+2025-08-09 12:21:41,108 - INFO - 🐦 تم جمع 3 خبر من المصادر البديلة
+2025-08-09 12:21:41,111 - INFO - 🐦 تم جمع 3 تغريدة مؤسسية
+2025-08-09 12:21:41,112 - INFO - 📊 إجمالي الأخبار المجمعة: 22
+2025-08-09 12:21:41,116 - INFO - 🆕 عدد الأخبار الجديدة للتحليل: 12
+2025-08-09 12:21:41,116 - INFO - 🔍 تحليل الخبر 1/10: Cambridge study says 52.4% of all energy used in B...
+2025-08-09 12:21:41,118 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:21:41,935 - WARNING - No tweets found for $ADA after 8 attempts
+2025-08-09 12:21:47,146 - WARNING - No tweets found for #XRP after 8 attempts
+2025-08-09 12:21:49,364 - WARNING - No tweets found for $XRP after 8 attempts
+2025-08-09 12:21:53,364 - INFO - Collected 0 tweets from Nitter
+2025-08-09 12:21:53,364 - INFO - Filtered to 0 institutional tweets
+2025-08-09 12:21:53,364 - INFO - ⚠️ Nitter غير متاح، استخدام المصادر البديلة
+2025-08-09 12:21:53,365 - INFO - 🔄 جمع أخبار Twitter من المصادر البديلة...
+2025-08-09 12:21:54,151 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:21:54,154 - INFO - AFC remote call 1 is done.
+2025-08-09 12:21:54,154 - INFO - Analysis completed for BTC: Buy
+2025-08-09 12:21:54,203 - INFO - 📢 ثقة عالية (95.0%) - إرسال إشعار Discord
+2025-08-09 12:21:54,382 - INFO - Discord notification sent successfully
+2025-08-09 12:21:54,399 - INFO - ✅ تم تحليل وحفظ: Buy (95.0%)
+2025-08-09 12:21:57,402 - INFO - 🔍 تحليل الخبر 2/10: Bought $287aud of BTC 7yrs ago and forgot. It was ...
+2025-08-09 12:21:57,403 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:22:07,377 - INFO - 🐦 تم جمع 0 خبر من المصادر البديلة
+2025-08-09 12:22:07,381 - INFO - 🐦 تم جمع 0 تغريدة مؤسسية
+2025-08-09 12:22:07,384 - INFO - 📊 إجمالي الأخبار المجمعة: 19
+2025-08-09 12:22:07,389 - INFO - 🆕 عدد الأخبار الجديدة للتحليل: 8
+2025-08-09 12:22:07,391 - INFO - 🔍 تحليل الخبر 1/8: Bought $287aud of BTC 7yrs ago and forgot. It was ...
+2025-08-09 12:22:07,392 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:22:12,002 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:22:12,003 - INFO - AFC remote call 1 is done.
+2025-08-09 12:22:12,004 - INFO - Analysis completed for BTC: Hold
+2025-08-09 12:22:12,052 - INFO - 📢 ثقة عالية (95.0%) - إرسال إشعار Discord
+2025-08-09 12:22:12,248 - INFO - Discord notification sent successfully
+2025-08-09 12:22:12,265 - INFO - ✅ تم تحليل وحفظ: Hold (95.0%)
+2025-08-09 12:22:15,269 - INFO - 🔍 تحليل الخبر 3/10: Daily Bitcoin meme until BTC is at $200,000 #62...
+2025-08-09 12:22:15,269 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:22:24,539 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:22:24,542 - INFO - AFC remote call 1 is done.
+2025-08-09 12:22:24,542 - INFO - Analysis completed for BTC: Hold
+2025-08-09 12:22:24,600 - INFO - 📢 ثقة عالية (95.0%) - إرسال إشعار Discord
+2025-08-09 12:22:24,770 - INFO - Discord notification sent successfully
+2025-08-09 12:22:24,784 - INFO - ✅ تم تحليل وحفظ: Hold (95.0%)
+2025-08-09 12:22:27,460 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:22:27,462 - INFO - AFC remote call 1 is done.
+2025-08-09 12:22:27,462 - INFO - Analysis completed for BTC: Hold
+2025-08-09 12:22:27,492 - INFO - ✅ تم تحليل وحفظ: Hold (20.0%)
+2025-08-09 12:22:27,787 - INFO - 🔍 تحليل الخبر 2/8: Daily Bitcoin meme until BTC is at $200,000 #62...
+2025-08-09 12:22:27,788 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:22:30,495 - INFO - 🔍 تحليل الخبر 4/10: Emergency fund...
+2025-08-09 12:22:30,496 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:22:39,271 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:22:39,273 - INFO - AFC remote call 1 is done.
+2025-08-09 12:22:39,275 - INFO - Analysis completed for BTC: Strong Buy
+2025-08-09 12:22:39,352 - INFO - ✅ تم تحليل وحفظ: Strong Buy (20.0%)
+2025-08-09 12:22:42,356 - INFO - 🔍 تحليل الخبر 3/8: Emergency fund...
+2025-08-09 12:22:42,356 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:22:46,396 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:22:46,398 - INFO - AFC remote call 1 is done.
+2025-08-09 12:22:46,398 - INFO - Analysis completed for ETH: Strong Buy
+2025-08-09 12:22:46,415 - INFO - 📢 ثقة عالية (90.0%) - إرسال إشعار Discord
+2025-08-09 12:22:46,589 - INFO - Discord notification sent successfully
+2025-08-09 12:22:46,606 - INFO - ✅ تم تحليل وحفظ: Strong Buy (90.0%)
+2025-08-09 12:22:49,609 - INFO - 🔍 تحليل الخبر 5/10: Daily General Discussion August 09, 2025...
+2025-08-09 12:22:49,610 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:22:56,405 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:22:56,407 - INFO - AFC remote call 1 is done.
+2025-08-09 12:22:56,407 - INFO - Analysis completed for ETH: Buy
+2025-08-09 12:22:56,453 - INFO - 📢 ثقة عالية (90.0%) - إرسال إشعار Discord
+2025-08-09 12:22:56,807 - INFO - Discord notification sent successfully
+2025-08-09 12:22:56,824 - INFO - ✅ تم تحليل وحفظ: Buy (90.0%)
+2025-08-09 12:22:59,739 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:22:59,741 - INFO - AFC remote call 1 is done.
+2025-08-09 12:22:59,741 - INFO - Analysis completed for ETH: Hold
+2025-08-09 12:22:59,758 - INFO - 📢 ثقة عالية (100.0%) - إرسال إشعار Discord
+2025-08-09 12:22:59,828 - INFO - 🔍 تحليل الخبر 4/8: Daily General Discussion August 09, 2025...
+2025-08-09 12:22:59,828 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:23:00,062 - INFO - Discord notification sent successfully
+2025-08-09 12:23:00,076 - INFO - ✅ تم تحليل وحفظ: Hold (100.0%)
+2025-08-09 12:23:03,078 - INFO - 🔍 تحليل الخبر 6/10: Daily General Discussion August 09, 2025...
+2025-08-09 12:23:03,079 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:23:08,748 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:23:08,751 - INFO - AFC remote call 1 is done.
+2025-08-09 12:23:08,751 - INFO - Analysis completed for ETH: Hold
+2025-08-09 12:23:08,828 - INFO - 📢 ثقة عالية (90.0%) - إرسال إشعار Discord
+2025-08-09 12:23:09,084 - INFO - Discord notification sent successfully
+2025-08-09 12:23:09,098 - INFO - ✅ تم تحليل وحفظ: Hold (90.0%)
+2025-08-09 12:23:12,101 - INFO - 🔍 تحليل الخبر 5/8: Daily General Discussion August 09, 2025...
+2025-08-09 12:23:12,102 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:23:13,967 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:23:13,969 - INFO - AFC remote call 1 is done.
+2025-08-09 12:23:13,969 - INFO - Analysis completed for LINK: Hold
+2025-08-09 12:23:13,985 - INFO - 📢 ثقة عالية (100.0%) - إرسال إشعار Discord
+2025-08-09 12:23:14,170 - INFO - Discord notification sent successfully
+2025-08-09 12:23:14,185 - INFO - ✅ تم تحليل وحفظ: Hold (100.0%)
+2025-08-09 12:23:17,189 - INFO - 🔍 تحليل الخبر 7/10: I installed a fake Rabby on Firefox and my funds j...
+2025-08-09 12:23:17,189 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:23:21,988 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:23:21,990 - INFO - AFC remote call 1 is done.
+2025-08-09 12:23:21,990 - INFO - Analysis completed for LINK: Hold
+2025-08-09 12:23:22,057 - INFO - 📢 ثقة عالية (100.0%) - إرسال إشعار Discord
+2025-08-09 12:23:22,234 - INFO - Discord notification sent successfully
+2025-08-09 12:23:22,250 - INFO - ✅ تم تحليل وحفظ: Hold (100.0%)
+2025-08-09 12:23:25,253 - INFO - 🔍 تحليل الخبر 6/8: I installed a fake Rabby on Firefox and my funds j...
+2025-08-09 12:23:25,253 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:23:29,803 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:23:29,805 - INFO - AFC remote call 1 is done.
+2025-08-09 12:23:29,805 - INFO - Analysis completed for ETH: Sell
+2025-08-09 12:23:29,820 - INFO - 📢 ثقة عالية (100.0%) - إرسال إشعار Discord
+2025-08-09 12:23:29,985 - INFO - Discord notification sent successfully
+2025-08-09 12:23:30,001 - INFO - ✅ تم تحليل وحفظ: Sell (100.0%)
+2025-08-09 12:23:33,005 - INFO - 🔍 تحليل الخبر 8/10: Daily General Discussion August 08, 2025...
+2025-08-09 12:23:33,005 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:23:33,095 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-08-09 12:23:33,096 - ERROR - Error analyzing news: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-pro'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '26s'}]}}
+2025-08-09 12:23:33,133 - INFO - ✅ تم تحليل وحفظ: Hold (50.0%)
+2025-08-09 12:23:36,134 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:23:36,135 - INFO - 🔍 تحليل الخبر 9/10: Daily General Discussion August 08, 2025...
+2025-08-09 12:23:36,136 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:23:36,136 - INFO - AFC remote call 1 is done.
+2025-08-09 12:23:36,137 - INFO - Analysis completed for ETH: Hold
+2025-08-09 12:23:36,209 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-08-09 12:23:36,209 - INFO - 📢 ثقة عالية (100.0%) - إرسال إشعار Discord
+2025-08-09 12:23:36,210 - ERROR - Error analyzing news: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-pro'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '23s'}]}}
+2025-08-09 12:23:36,240 - INFO - ✅ تم تحليل وحفظ: Hold (50.0%)
+2025-08-09 12:23:36,504 - INFO - Discord notification sent successfully
+2025-08-09 12:23:36,517 - INFO - ✅ تم تحليل وحفظ: Hold (100.0%)
+2025-08-09 12:23:39,245 - INFO - 🔍 تحليل الخبر 10/10: BTC Price Analysis: Technical Indicators Point to ...
+2025-08-09 12:23:39,245 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:23:39,521 - INFO - 🔍 تحليل الخبر 7/8: Daily General Discussion August 08, 2025...
+2025-08-09 12:23:39,521 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:23:47,879 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:23:47,881 - INFO - AFC remote call 1 is done.
+2025-08-09 12:23:47,881 - INFO - Analysis completed for BTC: Strong Buy
+2025-08-09 12:23:47,905 - INFO - 📢 ثقة عالية (90.0%) - إرسال إشعار Discord
+2025-08-09 12:23:48,098 - INFO - Discord notification sent successfully
+2025-08-09 12:23:48,113 - INFO - ✅ تم تحليل وحفظ: Strong Buy (90.0%)
+2025-08-09 12:23:49,198 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:23:49,200 - INFO - AFC remote call 1 is done.
+2025-08-09 12:23:49,200 - INFO - Analysis completed for ETH: Hold
+2025-08-09 12:23:49,276 - INFO - 📢 ثقة عالية (100.0%) - إرسال إشعار Discord
+2025-08-09 12:23:49,499 - INFO - Discord notification sent successfully
+2025-08-09 12:23:49,515 - INFO - ✅ تم تحليل وحفظ: Hold (100.0%)
+2025-08-09 12:23:51,115 - INFO - ✅ اكتملت دورة التحليل في 152.7 ثانية
+2025-08-09 12:23:51,116 - INFO - 📈 النتائج: 10 تحليل، 7 إشعار مُرسل
+2025-08-09 12:23:51,117 - INFO - 🔄 النظام يعمل الآن - دورة كل 15 دقيقة
+2025-08-09 12:23:52,517 - INFO - 🔍 تحليل الخبر 8/8: Daily General Discussion August 08, 2025...
+2025-08-09 12:23:52,518 - INFO - AFC is enabled with max remote calls: 10.
+2025-08-09 12:24:01,333 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent "HTTP/1.1 200 OK"
+2025-08-09 12:24:01,335 - INFO - AFC remote call 1 is done.
+2025-08-09 12:24:01,335 - INFO - Analysis completed for LINK: Hold
+2025-08-09 12:24:01,351 - INFO - 📢 ثقة عالية (100.0%) - إرسال إشعار Discord
+2025-08-09 12:24:01,655 - INFO - Discord notification sent successfully
+2025-08-09 12:24:01,669 - INFO - ✅ تم تحليل وحفظ: Hold (100.0%)
+2025-08-09 12:24:04,671 - INFO - ✅ اكتملت دورة التحليل في 218.8 ثانية
+2025-08-09 12:24:04,672 - INFO - 📈 النتائج: 8 تحليل، 7 إشعار مُرسل
+2025-08-09 12:24:04,672 - INFO - 🔄 النظام يعمل الآن - دورة كل 15 دقيقة

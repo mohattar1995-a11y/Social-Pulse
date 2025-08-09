@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة العملات الرقمية - محلل أخبار العملات الرقمية{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-currency-bitcoin"></i> إدارة قائمة العملات الرقمية
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('manage_crypto_list') }}">
+                    <div class="mb-3">
+                        <label for="crypto_list" class="form-label">قائمة العملات الرقمية (عملة واحدة في كل سطر)</label>
+                        <textarea class="form-control" id="crypto_list" name="crypto_list" rows="15" placeholder="Bitcoin
+Ethereum
+BNB
+Solana
+...">{{ crypto_list }}</textarea>
+                        <div class="form-text">أضف كل عملة رقمية في سطر منفصل. يمكن تحديث هذه القائمة أسبوعياً حسب الحاجة.</div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> حفظ التغييرات
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> إلغاء
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">نصائح لإدارة القائمة</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> استخدم الأسماء الكاملة للعملات (Bitcoin, Ethereum)</li>
+                    <li><i class="bi bi-check-circle text-success"></i> يمكن استخدام الرموز المختصرة (BTC, ETH)</li>
+                    <li><i class="bi bi-check-circle text-success"></i> عملة واحدة في كل سطر</li>
+                    <li><i class="bi bi-info-circle text-info"></i> النظام يبحث عن الأسماء والرموز في النصوص</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">عملات شائعة</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <small class="text-muted">
+                            Bitcoin<br>
+                            Ethereum<br>
+                            BNB<br>
+                            Solana<br>
+                            XRP<br>
+                            Cardano
+                        </small>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">
+                            Avalanche<br>
+                            Polygon<br>
+                            Chainlink<br>
+                            Polkadot<br>
+                            Dogecoin<br>
+                            Litecoin
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
